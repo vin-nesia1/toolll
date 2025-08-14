@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceCalc Pro - Professional Financial Tools</title>
+    <meta name="description" content="Free professional financial calculators for investment, loan, retirement, and tax planning. Get instant results with our advanced calculation tools.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --accent: #10b981;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+            background: var(--bg-light);
+            min-height: 70vh;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .calculator-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--accent), #059669);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        .result-card.show {
+            display: block;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .result-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--bg-white);
+            padding: 4rem 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .calculator-grid { 
+                grid-template-columns: 1fr; 
+                gap: 2rem; 
+            }
+            .nav-links { display: none; }
+            .features-grid { 
+                grid-template-columns: 1fr; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="logo">FinanceCalc Pro</a>
+            <ul class="nav-links">
+                <li><a href="#calculators">Calculators</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Professional Financial Calculators</h1>
+            <p>Make informed financial decisions with our advanced calculation tools. Free, accurate, and instant results.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="calculator-grid" id="calculators">
+                <!-- Investment Calculator -->
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">📈</div>
+                        <h2 class="card-title">Investment Calculator</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Initial Investment ($)</label>
+                        <input type="number" class="form-input" id="initialAmount" placeholder="10000" value="10000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Monthly Contribution ($)</label>
+                        <input type="number" class="form-input" id="monthlyContribution" placeholder="500" value="500">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Annual Return Rate (%)</label>
+                        <input type="number" class="form-input" id="annualReturn" placeholder="7" value="7" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Investment Period (Years)</label>
+                        <input type="number" class="form-input" id="investmentYears" placeholder="10" value="10">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateInvestment()">Calculate Investment</button>
+                    
+                    <div class="result-card" id="investmentResult">
+                        <div class="result-title">Future Value</div>
+                        <div class="result-value" id="futureValue">$0</div>
+                        <div class="result-details">
+                            <div class="result-item">
+                                <span>Total Contributions:</span>
+                                <span id="totalContributions">$0</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Returns:</span>
+                                <span id="totalReturns">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Calculator -->
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏠</div>
+                        <h2 class="card-title">Loan Calculator</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Loan Amount ($)</label>
+                        <input type="number" class="form-input" id="loanAmount" placeholder="250000" value="250000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Interest Rate (% per year)</label>
+                        <input type="number" class="form-input" id="interestRate" placeholder="3.5" value="3.5" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Loan Term (Years)</label>
+                        <input type="number" class="form-input" id="loanTerm" placeholder="30" value="30">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateLoan()">Calculate Loan</button>
+                    
+                    <div class="result-card" id="loanResult">
+                        <div class="result-title">Monthly Payment</div>
+                        <div class="result-value" id="monthlyPayment">$0</div>
+                        <div class="result-details">
+                            <div class="result-item">
+                                <span>Total Amount Paid:</span>
+                                <span id="totalPaid">$0</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Interest:</span>
+                                <span id="totalInterest">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retirement Calculator -->
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h2 class="card-title">Retirement Calculator</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Current Age</label>
+                        <input type="number" class="form-input" id="currentAge" placeholder="30" value="30">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Retirement Age</label>
+                        <input type="number" class="form-input" id="retirementAge" placeholder="65" value="65">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Current Savings ($)</label>
+                        <input type="number" class="form-input" id="currentSavings" placeholder="50000" value="50000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Monthly Savings ($)</label>
+                        <input type="number" class="form-input" id="monthlySavings" placeholder="1000" value="1000">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateRetirement()">Calculate Retirement</button>
+                    
+                    <div class="result-card" id="retirementResult">
+                        <div class="result-title">Retirement Fund</div>
+                        <div class="result-value" id="retirementFund">$0</div>
+                        <div class="result-details">
+                            <div class="result-item">
+                                <span>Years to Save:</span>
+                                <span id="yearsToSave">0</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Saved:</span>
+                                <span id="totalSaved">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compound Interest Calculator -->
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">💰</div>
+                        <h2 class="card-title">Compound Interest</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Principal Amount ($)</label>
+                        <input type="number" class="form-input" id="principal" placeholder="5000" value="5000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Annual Interest Rate (%)</label>
+                        <input type="number" class="form-input" id="compoundRate" placeholder="5" value="5" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Compound Frequency</label>
+                        <select class="form-select" id="compoundFrequency">
+                            <option value="1">Annually</option>
+                            <option value="2">Semi-annually</option>
+                            <option value="4">Quarterly</option>
+                            <option value="12" selected>Monthly</option>
+                            <option value="365">Daily</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Time Period (Years)</label>
+                        <input type="number" class="form-input" id="timePeriod" placeholder="5" value="5">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateCompound()">Calculate Compound</button>
+                    
+                    <div class="result-card" id="compoundResult">
+                        <div class="result-title">Final Amount</div>
+                        <div class="result-value" id="compoundValue">$0</div>
+                        <div class="result-details">
+                            <div class="result-item">
+                                <span>Interest Earned:</span>
+                                <span id="interestEarned">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose FinanceCalc Pro?</h2>
+            <p class="section-subtitle">Professional-grade financial calculations with instant results and comprehensive analysis</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Get accurate calculations in real-time without any delays or loading times.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>100% Secure</h3>
+                    <p>All calculations are performed locally in your browser. No data is stored or transmitted.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Optimized for all devices. Calculate on the go with our responsive design.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Professional Accuracy</h3>
+                    <p>Bank-grade formulas and precision for reliable financial planning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FinanceCalc Pro. Professional financial calculators for informed decisions.</p>
+            <p style="margin-top: 1rem; opacity: 0.8;">Free tools • No registration required • Privacy focused</p>
+        </div>
+    </footer>
+
+    <script>
+        // Investment Calculator
+        function calculateInvestment() {
+            const initial = parseFloat(document.getElementById('initialAmount').value) || 0;
+            const monthly = parseFloat(document.getElementById('monthlyContribution').value) || 0;
+            const rate = parseFloat(document.getElementById('annualReturn').value) / 100 || 0;
+            const years = parseFloat(document.getElementById('investmentYears').value) || 0;
+            
+            const months = years * 12;
+            const monthlyRate = rate / 12;
+            
+            // Future value of initial investment
+            const futureInitial = initial * Math.pow(1 + monthlyRate, months);
+            
+            // Future value of monthly contributions (annuity)
+            const futureContributions = monthly * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
+            
+            const totalFuture = futureInitial + futureContributions;
+            const totalContributed = initial + (monthly * months);
+            const totalReturns = totalFuture - totalContributed;
+            
+            document.getElementById('futureValue').textContent = formatCurrency(totalFuture);
+            document.getElementById('totalContributions').textContent = formatCurrency(totalContributed);
+            document.getElementById('totalReturns').textContent = formatCurrency(totalReturns);
+            document.getElementById('investmentResult').classList.add('show');
+        }
+
+        // Loan Calculator
+        function calculateLoan() {
+            const principal = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const annualRate = parseFloat(document.getElementById('interestRate').value) / 100 || 0;
+            const years = parseFloat(document.getElementById('loanTerm').value) || 0;
+            
+            const monthlyRate = annualRate / 12;
+            const numPayments = years * 12;
+            
+            const monthlyPayment = principal * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
+                                 (Math.pow(1 + monthlyRate, numPayments) - 1);
+            
+            const totalPaid = monthlyPayment * numPayments;
+            const totalInterest = totalPaid - principal;
+            
+            document.getElementById('monthlyPayment').textContent = formatCurrency(monthlyPayment);
+            document.getElementById('totalPaid').textContent = formatCurrency(totalPaid);
+            document.getElementById('totalInterest').textContent = formatCurrency(totalInterest);
+            document.getElementById('loanResult').classList.add('show');
+        }
+
+        // Retirement Calculator
+        function calculateRetirement() {
+            const currentAge = parseFloat(document.getElementById('currentAge').value) || 0;
+            const retirementAge = parseFloat(document.getElementById('retirementAge').value) || 0;
+            const currentSavings = parseFloat(document.getElementById('currentSavings').value) || 0;
+            const monthlySavings = parseFloat(document.getElementById('monthlySavings').value) || 0;
+            
+            const yearsToRetirement = retirementAge - currentAge;
+            const months = yearsToRetirement * 12;
+            const assumedRate = 0.07; // 7% annual return
+            const monthlyRate = assumedRate / 12;
+            
+            // Future value of current savings
+            const futureCurrentSavings = currentSavings * Math.pow(1 + monthlyRate, months);
+            
+            // Future value of monthly contributions
+            const futureMonthlySavings = monthlySavings * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
+            
+            const totalRetirementFund = futureCurrentSavings + futureMonthlySavings;
+            const totalSaved = currentSavings + (monthlySavings * months);
+            
+            document.getElementById('retirementFund').textContent = formatCurrency(totalRetirementFund);
+            document.getElementById('yearsToSave').textContent = yearsToRetirement;
+            document.getElementById('totalSaved').textContent = formatCurrency(totalSaved);
+            document.getElementById('retirementResult').classList.add('show');
+        }
+
+        // Compound Interest Calculator
+        function calculateCompound() {
+            const principal = parseFloat(document.getElementById('principal').value) || 0;
+            const rate = parseFloat(document.getElementById('compoundRate').value) / 100 || 0;
+            const frequency = parseFloat(document.getElementById('compoundFrequency').value) || 12;
+            const time = parseFloat(document.getElementById('timePeriod').value) || 0;
+            
+            const amount = principal * Math.pow((1 + rate / frequency), frequency * time);
+            const interest = amount - principal;
+            
+            document.getElementById('compoundValue').textContent = formatCurrency(amount);
+            document.getElementById('interestEarned').textContent = formatCurrency(interest);
+            document.getElementById('compoundResult').classList.add('show');
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
